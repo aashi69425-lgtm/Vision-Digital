@@ -1,0 +1,186 @@
+{% extends 'newbase.html' %}
+{% load static %}
+
+{% block title %}DigitalVision - Page Not Found{% endblock %}
+
+{% block content %}
+<!-- Enhanced Hero Section with Animated Background -->
+<div class="relative min-h-screen overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-cyan-50 dark:from-gray-900 dark:via-slate-900 dark:to-indigo-900 flex items-center justify-center">
+    <!-- Animated Background Elements -->
+    <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-r from-red-400/20 to-pink-500/20 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-r from-cyan-400/20 to-blue-500/20 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-r from-purple-400/10 to-violet-500/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+        
+        <!-- Floating Elements -->
+        <div class="absolute top-20 left-20 w-8 h-8 bg-gradient-to-r from-primary-400 to-primary-500 rounded-full opacity-70 animate-float"></div>
+        <div class="absolute top-40 right-32 w-12 h-12 bg-gradient-to-r from-pink-400 to-red-500 rounded-lg opacity-60 animate-float" style="animation-delay: 1.5s;"></div>
+        <div class="absolute bottom-32 left-32 w-6 h-6 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full opacity-80 animate-float" style="animation-delay: 0.5s;"></div>
+        <div class="absolute bottom-20 right-20 w-10 h-10 bg-gradient-to-r from-purple-400 to-violet-500 rounded-lg opacity-70 animate-float" style="animation-delay: 2s;"></div>
+    </div>
+    
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <!-- 404 Content -->
+        <div class="animate-fade-in-up">
+            <!-- Large 404 Number -->
+            <div class="mb-8">
+                <h1 class="text-[12rem] md:text-[16rem] font-black text-transparent bg-gradient-to-r from-primary-400 via-pink-500 to-purple-600 bg-clip-text leading-none animate-pulse-slow select-none">
+                    404
+                </h1>
+            </div>
+            
+            <!-- Error Message -->
+            <div class="mb-12 animate-fade-in-up" style="animation-delay: 0.2s;">
+                <h2 class="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
+                    Oops! Page Not
+                    <span class="bg-gradient-to-r from-red-500 via-pink-500 to-purple-600 bg-clip-text text-transparent">
+                        Found
+                    </span>
+                </h2>
+                <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
+                    The page you're looking for seems to have wandered off into the digital void. Let's get you back on track!
+                </p>
+            </div>
+
+            <!-- Animated Illustration -->
+            <div class="mb-12 animate-fade-in-up" style="animation-delay: 0.4s;">
+                <div class="relative max-w-md mx-auto">
+                    <div class="bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl rounded-full p-16 shadow-2xl border border-white/20 dark:border-gray-700/30">
+                        <div class="relative">
+                            <!-- Magnifying Glass Icon -->
+                            <svg class="w-32 h-32 mx-auto text-primary-500 animate-bounce-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                            
+                            <!-- Question Mark -->
+                            <div class="absolute -top-4 -right-4 w-12 h-12 bg-gradient-to-r from-red-400 to-pink-500 rounded-full flex items-center justify-center shadow-lg animate-float">
+                                <span class="text-white font-bold text-xl">?</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in-up" style="animation-delay: 0.6s;">
+                <!-- Home Button -->
+                <a href="{% url 'home' %}" 
+                   class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white rounded-2xl font-bold text-lg transition-all duration-300 transform hover:scale-[1.05] shadow-xl hover:shadow-primary-500/50 space-x-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    <span>Back to Home</span>
+                </a>
+
+                <!-- Products Button -->
+                <a href="{% url 'products' %}" 
+                   class="inline-flex items-center px-8 py-4 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm hover:bg-white dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-2xl font-bold text-lg transition-all duration-300 transform hover:scale-[1.05] shadow-xl hover:shadow-gray-500/30 border border-white/20 dark:border-gray-700/30 space-x-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    <span>Browse Products</span>
+                </a>
+            </div>
+
+            <!-- Search Suggestion -->
+            <div class="mt-12 animate-fade-in-up" style="animation-delay: 0.8s;">
+                <div class="bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl rounded-3xl shadow-xl border border-white/20 dark:border-gray-700/30 p-8 max-w-md mx-auto">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Looking for something specific?</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">Try searching for what you need</p>
+                    
+                    <!-- Quick Search Form -->
+                    <form method="GET" action="{% url 'products' %}" class="relative">
+                        <input type="text" 
+                               name="q" 
+                               placeholder="Search products..."
+                               class="w-full px-6 py-4 border-0 rounded-2xl shadow-lg focus:shadow-primary-500/30 focus:ring-4 focus:ring-primary-200 dark:focus:ring-primary-800 focus:outline-none bg-white/90 dark:bg-gray-700/90 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all duration-300">
+                        <button type="submit" 
+                                class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white p-3 rounded-xl transition-all duration-300 transform hover:scale-110 shadow-lg hover:shadow-primary-500/50">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Help Text -->
+            <div class="mt-16 animate-fade-in-up" style="animation-delay: 1s;">
+                <div class="inline-flex items-center space-x-2 bg-primary-50/50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 px-6 py-3 rounded-full text-sm font-semibold backdrop-blur-sm border border-primary-200/30 dark:border-primary-700/30">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>If you think this is a mistake, please contact our support team</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(5deg); }
+    50% { transform: translateY(-20px) rotate(0deg); }
+    75% { transform: translateY(-10px) rotate(-5deg); }
+}
+
+@keyframes bounceUpDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes pulseSlow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.animate-bounce-slow {
+    animation: bounceUpDown 2s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+    animation: pulseSlow 3s ease-in-out infinite;
+}
+
+/* Enhanced focus styles */
+.focus\:ring-4:focus {
+    --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+    --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+    box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+
+/* Ensure proper stacking */
+.relative {
+    position: relative;
+    z-index: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    h1 {
+        font-size: 8rem !important;
+    }
+}
+</style>
+{% endblock %}

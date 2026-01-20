@@ -1,0 +1,405 @@
+{% extends 'newbase.html' %}
+{% load static %}
+
+{% block title %}DigitalVision - Products{% endblock %}
+
+{% block content %}
+<!-- Enhanced Hero Section with Animated Background -->
+<div class="relative overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-cyan-50 dark:from-gray-900 dark:via-slate-900 dark:to-indigo-900">
+    <!-- Animated Background Elements -->
+    <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-r from-primary-400/20 to-purple-500/20 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-r from-cyan-400/20 to-blue-500/20 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-r from-pink-400/10 to-violet-500/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+    
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Enhanced Header -->
+        <div class="text-center mb-12 animate-fade-in-up">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 dark:text-white mb-4 leading-tight">
+                All
+                <span class="bg-gradient-to-r from-primary-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+                    Products
+                </span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
+                Discover our complete collection of amazing products with advanced search and filtering
+            </p>
+        </div>
+
+        <!-- Enhanced Search with Suggestions -->
+        <div class="max-w-2xl mx-auto relative mb-12 animate-fade-in-up" style="animation-delay: 0.2s;">
+            <form method="GET" action="{% url 'products' %}" class="relative" id="searchForm" role="search" aria-label="Product search">
+                <div class="relative group">
+                    <input type="text" 
+                           name="q" 
+                           id="searchInput" 
+                           placeholder="Search for products..."
+                           aria-label="Search products"
+                           value="{{ request.GET.q }}"
+                           autocomplete="off"
+                           class="w-full px-8 py-6 text-lg border-0 rounded-2xl shadow-2xl focus:shadow-primary-500/30 focus:ring-4 focus:ring-primary-200 dark:focus:ring-primary-800 focus:outline-none bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all duration-300 hover:shadow-xl" />
+                    
+                    <!-- Enhanced Search Button -->
+                    <button type="submit" aria-label="Submit search"
+                            class="absolute right-3 top-1/2 transform -translate-y-1/2 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white p-4 rounded-xl transition-all duration-300 transform hover:scale-110 shadow-lg hover:shadow-primary-500/50 group-focus-within:scale-110">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Enhanced Suggestions Box -->
+                <div id="suggestionsBox"
+                     class="absolute top-full left-0 mt-4 w-full bg-white/95 dark:bg-gray-800/95 backdrop-blur-xl border border-white/20 dark:border-gray-700/30 rounded-2xl shadow-2xl z-50 hidden max-h-60 overflow-y-auto">
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Enhanced Filters -->
+    <form method="get" class="mb-12 animate-fade-in-up" style="animation-delay: 0.4s;">
+        <div class="bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl rounded-3xl shadow-xl border border-white/20 dark:border-gray-700/30 p-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Enhanced Category Select -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">Category</label>
+                    <select name="category" class="w-full border-0 rounded-2xl px-4 py-3 bg-white/80 dark:bg-gray-700/80 backdrop-blur-sm text-gray-900 dark:text-white shadow-lg focus:ring-4 focus:ring-primary-200 dark:focus:ring-primary-800 transition-all duration-300">
+                        <option value="">All Categories</option>
+                        {% for cat in categories %}
+                            <option value="{{ cat.id }}" {% if request.GET.category == cat.id|stringformat:"s" %}selected{% endif %}>
+                                {{ cat.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Enhanced Min Price -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">Min Price</label>
+                    <input type="number" 
+                           name="min_price" 
+                           value="{{ request.GET.min_price }}" 
+                           placeholder="Rs.0" 
+                           class="w-full border-0 rounded-2xl px-4 py-3 bg-white/80 dark:bg-gray-700/80 backdrop-blur-sm text-gray-900 dark:text-white shadow-lg focus:ring-4 focus:ring-primary-200 dark:focus:ring-primary-800 transition-all duration-300">
+                </div>
+
+                <!-- Enhanced Max Price -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">Max Price</label>
+                    <input type="number" 
+                           name="max_price" 
+                           value="{{ request.GET.max_price }}" 
+                           placeholder="Rs.∞" 
+                           class="w-full border-0 rounded-2xl px-4 py-3 bg-white/80 dark:bg-gray-700/80 backdrop-blur-sm text-gray-900 dark:text-white shadow-lg focus:ring-4 focus:ring-primary-200 dark:focus:ring-primary-800 transition-all duration-300">
+                </div>
+
+                <!-- Enhanced Apply Button -->
+                <div class="flex items-end">
+                    <button type="submit" class="w-full bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white px-6 py-3 rounded-2xl font-semibold transition-all duration-300 transform hover:scale-[1.02] shadow-lg hover:shadow-primary-500/50 flex items-center justify-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.207A1 1 0 013 6.5V4z"></path>
+                        </svg>
+                        <span>Apply Filters</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    {% if page_obj %}
+        <!-- Products Results Header -->
+        <div class="flex items-center justify-between mb-8 animate-fade-in-up" style="animation-delay: 0.6s;">
+            <h2 class="text-3xl font-bold text-gray-900 dark:text-white flex items-center">
+                <div class="w-2 h-8 bg-gradient-to-b from-primary-500 to-primary-600 rounded-full mr-4"></div>
+                Our Products
+            </h2>
+            <span class="bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 px-4 py-2 rounded-full text-sm font-semibold">
+                {{ page_obj.paginator.count }} product{{ page_obj.paginator.count|pluralize }} found
+            </span>
+        </div>
+
+        <!-- Enhanced Products Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            {% for product in page_obj %}
+                <div class="group bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl rounded-3xl shadow-xl border border-white/20 dark:border-gray-700/30 overflow-hidden hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 animate-scale-in" style="animation-delay: {{ forloop.counter0|add:1|floatformat:1 }}00ms;">
+                    <!-- Product Image (Clickable) -->
+                    <a href="{% url 'single_product' product.id %}" class="block">
+                        <div class="relative overflow-hidden">
+                            <img src="{{ product.image.url }}" 
+                                 alt="{{ product.name }}" 
+                                 loading="lazy" decoding="async"
+                                 class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            
+                            <!-- Stock Badge -->
+                            <div class="absolute top-4 right-4 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm text-gray-700 dark:text-gray-300 text-xs px-3 py-1 rounded-full font-semibold">
+                                Stock: {{ product.stock }}
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- Product Info and Actions -->
+                    <div class="p-6">
+                        <a href="{% url 'single_product' product.id %}" class="block mb-4 group/title">
+                            <h3 class="font-bold text-lg text-gray-900 dark:text-white line-clamp-2 group-hover/title:text-primary-600 dark:group-hover/title:text-primary-400 transition-colors duration-300">{{ product.name }}</h3>
+                        </a>
+                        
+                        <div class="flex items-center justify-between mb-6">
+                            <p class="text-2xl font-bold text-primary-600 dark:text-primary-400">Rs.{{ product.price }}</p>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="flex flex-col space-y-3">
+                            <!-- View Details Button -->
+                            <a href="{% url 'single_product' product.id %}" 
+                               class="w-full bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 text-center py-3 px-6 rounded-2xl font-semibold transition-all duration-300 transform hover:scale-[1.02] shadow-lg hover:shadow-gray-500/30 flex items-center justify-center space-x-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                                <span>View Details</span>
+                            </a>
+                            
+                            <!-- Add to Cart Form -->
+                            <form method="POST" action="{% url 'cart' %}" class="w-full">
+                                {% csrf_token %}
+                                <input type="hidden" name="product_id" value="{{ product.id }}">
+                                <button type="submit" 
+                                        class="w-full bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white py-3 px-6 rounded-2xl font-semibold transition-all duration-300 transform hover:scale-[1.02] shadow-lg hover:shadow-primary-500/50 flex items-center justify-center space-x-2">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                    </svg>
+                                    <span>Add to Cart</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Enhanced Products Count -->
+        <div class="mt-12 text-center animate-fade-in-up">
+            <div class="inline-flex items-center space-x-2 bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl rounded-full px-6 py-3 shadow-lg border border-white/20 dark:border-gray-700/30">
+                <svg class="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                </svg>
+                <p class="text-gray-700 dark:text-gray-300 font-semibold">
+                    Showing {{ page_obj.start_index }} to {{ page_obj.end_index }} of {{ page_obj.paginator.count }} products
+                </p>
+            </div>
+        </div>
+
+        <!-- Pagination Controls -->
+        {% if page_obj.paginator.num_pages > 1 %}
+        <div class="mt-12 flex justify-center animate-fade-in-up">
+            <nav class="flex items-center space-x-2 bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl px-4 py-2 rounded-2xl shadow-lg border border-white/20 dark:border-gray-700/30" aria-label="Pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&amp;{{ key }}={{ value }}{% endif %}{% endfor %}" class="px-4 py-2 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-primary-100/50 dark:hover:bg-primary-900/30 hover:text-primary-600 dark:hover:text-primary-400 transition-all duration-200">
+                        <span class="sr-only">Previous</span>
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                    </a>
+                {% endif %}
+                
+                {% for num in page_obj.paginator.page_range %}
+                    {% if num == page_obj.number %}
+                        <span aria-current="page" class="px-4 py-2 rounded-xl bg-gradient-to-r from-primary-500 to-primary-600 text-white font-bold shadow-md">{{ num }}</span>
+                    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                        <a href="?page={{ num }}{% for key, value in request.GET.items %}{% if key != 'page' %}&amp;{{ key }}={{ value }}{% endif %}{% endfor %}" class="px-4 py-2 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-primary-100/50 dark:hover:bg-primary-900/30 hover:text-primary-600 dark:hover:text-primary-400 transition-all duration-200">{{ num }}</a>
+                    {% elif num == page_obj.number|add:'-3' or num == page_obj.number|add:'3' %}
+                        <span class="px-4 py-2 text-gray-500 dark:text-gray-400">...</span>
+                    {% endif %}
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&amp;{{ key }}={{ value }}{% endif %}{% endfor %}" class="px-4 py-2 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-primary-100/50 dark:hover:bg-primary-900/30 hover:text-primary-600 dark:hover:text-primary-400 transition-all duration-200">
+                        <span class="sr-only">Next</span>
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                    </a>
+                {% endif %}
+            </nav>
+        </div>
+        {% endif %}
+
+    {% else %}
+        <!-- Enhanced Empty State -->
+        <div class="text-center py-16 animate-fade-in-up">
+            <div class="bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl rounded-3xl shadow-xl border border-white/20 dark:border-gray-700/30 p-12 max-w-md mx-auto">
+                <div class="w-24 h-24 mx-auto mb-6 bg-gradient-to-r from-primary-100 to-primary-200 dark:from-primary-900/30 dark:to-primary-800/30 rounded-full flex items-center justify-center">
+                    <svg class="w-12 h-12 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">No Products Found</h3>
+                <p class="text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
+                    We couldn't find any products matching your criteria. Try adjusting your filters or search terms.
+                </p>
+                <a href="{% url 'home' %}" 
+                   class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white rounded-2xl font-semibold transition-all duration-300 transform hover:scale-[1.02] shadow-lg hover:shadow-primary-500/50 space-x-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    <span>Back to Home</span>
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("searchInput");
+    const suggestionsBox = document.getElementById("suggestionsBox");
+    const searchForm = document.getElementById("searchForm");
+
+    if (searchInput && suggestionsBox && searchForm) {
+        searchInput.addEventListener("input", function() {
+            const query = this.value.trim();
+            if (query.length < 2) {
+                suggestionsBox.innerHTML = "";
+                suggestionsBox.classList.add("hidden");
+                return;
+            }
+
+            fetch(`/api/suggestions/?q=${encodeURIComponent(query)}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.length > 0) {
+                        suggestionsBox.innerHTML = data.map((item, index) => `
+                            <div class="px-6 py-4 hover:bg-primary-50 dark:hover:bg-primary-900/20 cursor-pointer border-b border-gray-100/50 dark:border-gray-600/30 last:border-b-0 transition-all duration-200 hover:transform hover:scale-[1.01]" data-name="${item.name}" style="animation: slideInDown 0.3s ease-out ${index * 0.05}s both">
+                                <div class="flex items-center space-x-4">
+                                    <div class="p-2 bg-gradient-to-r from-primary-100 to-primary-200 dark:from-primary-900/30 dark:to-primary-800/30 rounded-lg">
+                                        <svg class="w-4 h-4 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="text-gray-700 dark:text-gray-300 font-medium">${item.name}</span>
+                                </div>
+                            </div>
+                        `).join("");
+                        suggestionsBox.classList.remove("hidden");
+                    } else {
+                        suggestionsBox.innerHTML = `
+                            <div class="px-6 py-8 text-gray-500 dark:text-gray-400 text-center">
+                                <svg class="w-12 h-12 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                <p class="font-medium">No results found</p>
+                                <p class="text-sm">Try different keywords</p>
+                            </div>
+                        `;
+                        suggestionsBox.classList.remove("hidden");
+                    }
+                })
+                .catch(() => {
+                    suggestionsBox.innerHTML = `
+                        <div class="px-6 py-8 text-gray-500 dark:text-gray-400 text-center">
+                            <svg class="w-12 h-12 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <p class="font-medium">Connection error</p>
+                            <p class="text-sm">Please try again</p>
+                        </div>
+                    `;
+                    suggestionsBox.classList.remove("hidden");
+                });
+        });
+
+        // Select suggestion
+        suggestionsBox.addEventListener("click", function(e) {
+            if (e.target.closest('[data-name]')) {
+                const name = e.target.closest('[data-name]').dataset.name;
+                searchInput.value = name;
+                searchForm.submit();
+            }
+        });
+
+        // Hide when clicking outside
+        document.addEventListener("click", function(e) {
+            if (!searchInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
+                suggestionsBox.classList.add("hidden");
+            }
+        });
+    }
+});
+</script>
+
+<style>
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Enhanced Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.5s ease-out;
+}
+
+/* Glassmorphism effect enhancements */
+.backdrop-blur-xl {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Custom scrollbar for suggestions */
+#suggestionsBox::-webkit-scrollbar {
+    width: 6px;
+}
+
+#suggestionsBox::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+}
+
+#suggestionsBox::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+    border-radius: 3px;
+}
+
+#suggestionsBox::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+}
+</style>
+{% endblock %}

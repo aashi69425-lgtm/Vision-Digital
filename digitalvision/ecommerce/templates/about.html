@@ -1,0 +1,77 @@
+{% extends 'newbase.html' %}
+
+{% block content %}
+<section class="bg-white dark:bg-gray-900 py-16">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <!-- Text content -->
+      <div
+        class="space-y-6 animate-fade-in"
+        style="animation-delay: 0.2s; animation-fill-mode: forwards;"
+      >
+        <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white sm:text-4xl tracking-tight hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-500">
+          About DigitalVision
+        </h2>
+        <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+          DigitalVision is a unique blend of a <strong>photo studio</strong> and a cutting-edge
+          <strong>electronics e-commerce shop</strong>. Serving customers for over 2 years, we take pride in
+          delivering exceptional photography services and quality digital products.
+        </p>
+        <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+          We are located in the heart of Basundhara, Kathmandu, near
+          <a
+            href="https://www.google.com/maps/place/Vision+Digital+Photo+Studio/@27.7089543,85.2849331,13z/data=!3m1!4b1!4m6!3m5!1s0x4a9f380a9675ea8b:0x6ef409c13b51437c!8m2!3d27.7089604!4d85.3261328!16s%2Fg%2F11vjtr_m8r?entry=ttu&g_ep=EgoyMDI1MDgxNy4wIKXMDSoASAFQAw%3D%3D"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 underline transition-colors duration-300"
+            >Ishan Hospital</a
+          >.
+          Visit us to experience creative photography and explore the latest electronics.
+        </p>
+      </div>
+
+      <!-- Embedded real-time Google Map with advanced styling and animation -->
+      <div
+        class="rounded-lg overflow-hidden shadow-xl border border-gray-200 dark:border-gray-700 transform scale-95 hover:scale-100 transition-transform duration-700 ease-out"
+        style="animation: slideUp 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards; animation-delay: 0.4s;"
+      >
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.1744634646164!2d85.32394371506113!3d27.708960379249367!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4a9f380a9675ea8b%3A0x6ef409c13b51437c!2sVision%20Digital%20Photo%20Studio!5e0!3m2!1sen!2snp!4v1692566712345!5m2!1sen!2snp"
+          width="100%"
+          height="320"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="rounded-lg"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+        box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+      }
+    }
+  </style>
+</section>
+{% endblock %}

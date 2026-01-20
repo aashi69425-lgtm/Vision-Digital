@@ -1,0 +1,560 @@
+{% extends 'newbase.html' %}
+{% load static %}
+
+{% block title %}DigitalVision - Home{% endblock %}
+
+{% block content %}
+<!-- Enhanced Hero Section with Search -->
+<div class="relative overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-cyan-50 dark:from-gray-900 dark:via-slate-900 dark:to-indigo-900">
+    <!-- Animated Background Elements -->
+    <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-r from-primary-400/20 to-purple-500/20 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-r from-cyan-400/20 to-blue-500/20 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-r from-pink-400/10 to-violet-500/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+    
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+        <div class="text-center">
+            <div class="animate-fade-in-up">
+                <h1 class="text-4xl md:text-7xl font-extrabold text-gray-900 dark:text-white mb-8 leading-tight">
+                    Discover Amazing
+                    <span class="bg-gradient-to-r from-primary-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+                        Products
+                    </span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed">
+                    Find the perfect products for your needs with our advanced search and filtering system
+                </p>
+            </div>
+            
+            <!-- Enhanced Search Bar with Fixed Positioning -->
+            <div class="max-w-2xl mx-auto animate-fade-in-up relative z-50" style="animation-delay: 0.2s;">
+                <div class="search-container relative">
+                    <form method="GET" action="{% url 'products' %}" class="relative" id="searchForm" role="search" aria-label="Product search">
+                        <div class="relative group">
+                            <input type="text" 
+                                   name="q" 
+                                   id="searchInput" 
+                                   placeholder="Search for products..."
+                                   aria-label="Search products"
+                                   value="{{ request.GET.q }}"
+                                   autocomplete="off"
+                                   class="w-full px-8 py-6 text-lg border-0 rounded-2xl shadow-2xl focus:shadow-primary-500/30 focus:ring-4 focus:ring-primary-200 dark:focus:ring-primary-800 focus:outline-none bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all duration-300 hover:shadow-xl" />
+                            
+                            <!-- Enhanced Search Button -->
+                            <button type="submit" aria-label="Submit search"
+                                    class="absolute right-3 top-1/2 transform -translate-y-1/2 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white p-4 rounded-xl transition-all duration-300 transform hover:scale-110 shadow-lg hover:shadow-primary-500/50 group-focus-within:scale-110">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <!-- Fixed Suggestions Box Positioning -->
+                    <div id="suggestionsBox"
+                         class="suggestions-dropdown absolute left-0 right-0 top-full mt-2 bg-white/95 dark:bg-gray-800/95 backdrop-blur-xl border border-white/20 dark:border-gray-700/30 rounded-2xl shadow-2xl hidden max-h-60 overflow-y-auto">
+                    </div>
+                </div>
+                
+                <!-- Trending Tags -->
+                <div class="mt-8 animate-fade-in-up" style="animation-delay: 0.4s;">
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-3">Trending searches:</p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <span class="bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm px-4 py-2 rounded-full text-sm text-primary-600 dark:text-primary-400 font-medium cursor-pointer hover:bg-primary-50 dark:hover:bg-primary-900/30 transition-all duration-300 hover:scale-105">Phone</span>
+                        <span class="bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm px-4 py-2 rounded-full text-sm text-primary-600 dark:text-primary-400 font-medium cursor-pointer hover:bg-primary-50 dark:hover:bg-primary-900/30 transition-all duration-300 hover:scale-105">Cover</span>
+                        <span class="bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm px-4 py-2 rounded-full text-sm text-primary-600 dark:text-primary-400 font-medium cursor-pointer hover:bg-primary-50 dark:hover:bg-primary-900/30 transition-all duration-300 hover:scale-105">Earphones</span>
+                        <span class="bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm px-4 py-2 rounded-full text-sm text-primary-600 dark:text-primary-400 font-medium cursor-pointer hover:bg-primary-50 dark:hover:bg-primary-900/30 transition-all duration-300 hover:scale-105">Chargers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Main Content -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <!-- Enhanced Sidebar Categories -->
+        <aside class="lg:col-span-1">
+            <div class="bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl rounded-3xl shadow-xl border border-white/20 dark:border-gray-700/30 p-8 sticky top-24 animate-slide-in-left">
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center">
+                    <svg class="w-6 h-6 mr-3 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 9a2 2 0 00-2 2v2a2 2 0 002 2m0 0h14m-14 0a2 2 0 00-2 2v2a2 2 0 002 2"></path>
+                    </svg>
+                    Categories
+                </h3>
+                <div class="space-y-3">
+                    <a href="{% url 'home' %}"
+                       class="group flex items-center justify-between px-6 py-4 rounded-2xl transition-all duration-300 {% if not request.GET.category %}bg-gradient-to-r from-primary-500 to-primary-600 text-white shadow-lg hover:shadow-primary-500/30 transform hover:scale-[1.02]{% else %}text-gray-700 dark:text-gray-300 hover:bg-white/60 dark:hover:bg-gray-700/60 hover:shadow-lg transform hover:scale-[1.02]{% endif %}">
+                        <span class="font-semibold">All Categories</span>
+                        <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </a>
+                    {% for category in categories %}
+                        <a href="?category={{ category.id }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}"
+                           class="group flex items-center justify-between px-6 py-4 rounded-2xl transition-all duration-300 {% if request.GET.category|default:'' == category.id|stringformat:'s' %}bg-gradient-to-r from-primary-500 to-primary-600 text-white shadow-lg hover:shadow-primary-500/30 transform hover:scale-[1.02]{% else %}text-gray-700 dark:text-gray-300 hover:bg-white/60 dark:hover:bg-gray-700/60 hover:shadow-lg transform hover:scale-[1.02]{% endif %}">
+                            <span class="font-semibold">{{ category.name }}</span>
+                            <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </aside>
+
+        <!-- Enhanced Main Content Area -->
+        <main class="lg:col-span-3 space-y-16">
+            <!-- Filtered Products -->
+            {% if filtered_products %}
+            <section class="animate-fade-in">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white flex items-center">
+                        <div class="w-2 h-8 bg-gradient-to-b from-primary-500 to-primary-600 rounded-full mr-4"></div>
+                        Filtered Products
+                    </h2>
+                    <span class="bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 px-4 py-2 rounded-full text-sm font-semibold">{{ filtered_products|length }} found</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {% for product in filtered_products %}
+                        <div class="group bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl rounded-3xl shadow-xl border border-white/20 dark:border-gray-700/30 overflow-hidden hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 animate-scale-in" style="animation-delay: {{ forloop.counter0|add:1|floatformat:1 }}00ms;">
+                            <a href="{% url 'single_product' product.id %}" class="block">
+                                <div class="relative overflow-hidden">
+                                    <img src="{{ product.image.url }}" 
+                                         alt="{{ product.name }}" 
+                                         loading="lazy" decoding="async"
+                                         class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                </div>
+                            </a>
+                            <div class="p-6">
+                                <h3 class="font-bold text-lg text-gray-900 dark:text-white mb-3 line-clamp-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-300">{{ product.name }}</h3>
+                                <p class="text-2xl font-bold text-primary-600 dark:text-primary-400 mb-4">Rs.{{ product.price }}</p>
+                                <form method="POST" action="{% url 'cart' %}">
+                                    <input type="hidden" name="product_id" value="{{ product.id }}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="w-full bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white py-3 px-6 rounded-2xl font-semibold transition-all duration-300 transform hover:scale-[1.02] shadow-lg hover:shadow-primary-500/50 flex items-center justify-center space-x-2">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"></path>
+                                        </svg>
+                                        <span>Add to Cart</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
+
+            <!-- Latest Products -->
+            {% if latest_products %}
+            <section class="animate-fade-in" style="animation-delay: 0.2s;">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white flex items-center">
+                        <div class="w-2 h-8 bg-gradient-to-b from-green-500 to-emerald-600 rounded-full mr-4"></div>
+                        Latest Products
+                    </h2>
+                    <span class="text-green-600 dark:text-green-400 text-sm font-semibold flex items-center">
+                        <div class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></div>
+                        New Arrivals
+                    </span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+                    {% for product in latest_products %}
+                        <div class="group bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl rounded-2xl shadow-lg border border-white/20 dark:border-gray-700/30 overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-1 animate-scale-in" style="animation-delay: {{ forloop.counter0|add:3|floatformat:1 }}00ms;">
+                            <a href="{% url 'single_product' product.id %}" class="block">
+                                <div class="relative overflow-hidden">
+                                    <img src="{{ product.image.url }}" 
+                                         alt="{{ product.name }}" 
+                                         loading="lazy" decoding="async"
+                                         class="w-full h-40 object-cover group-hover:scale-110 transition-transform duration-300">
+                                    <div class="absolute top-2 right-2 bg-green-500 text-white text-xs px-2 py-1 rounded-full font-semibold">NEW</div>
+                                </div>
+                            </a>
+                            <div class="p-4">
+                                <h4 class="font-semibold text-gray-900 dark:text-white text-sm line-clamp-2 mb-2">{{ product.name }}</h4>
+                                <p class="text-primary-600 dark:text-primary-400 font-bold text-sm mb-3">Rs.{{ product.price }}</p>
+                                <form method="POST" action="{% url 'cart' %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="product_id" value="{{ product.id }}">
+                                    <button type="submit" 
+                                            class="w-full bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white py-2 px-4 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center space-x-1 text-sm transform hover:scale-[1.02] shadow-md hover:shadow-primary-500/50">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"></path>
+                                        </svg>
+                                        <span>Add to Cart</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
+
+            <!-- Featured Products Carousel -->
+            {% if random_products %}
+            <section class="animate-fade-in" style="animation-delay: 0.4s;">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white flex items-center">
+                        <div class="w-2 h-8 bg-gradient-to-b from-purple-500 to-pink-600 rounded-full mr-4"></div>
+                        Featured Products
+                    </h2>
+                    <span class="text-purple-600 dark:text-purple-400 text-sm font-semibold flex items-center">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                        </svg>
+                        Handpicked
+                    </span>
+                </div>
+                <div class="swiper mySwiper rounded-3xl overflow-hidden shadow-2xl">
+                    <div class="swiper-wrapper">
+                        {% for product in random_products %}
+                        <div class="swiper-slide">
+                            <div class="bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl shadow-xl border border-white/20 dark:border-gray-700/30 overflow-hidden hover:shadow-2xl transition-all duration-300 group rounded-3xl">
+                                <a href="{% url 'single_product' product.id %}" class="block">
+                                    <div class="relative overflow-hidden">
+                                        <img src="{{ product.image.url }}" 
+                                             alt="{{ product.name }}" 
+                                             loading="lazy" decoding="async"
+                                             class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                        <div class="absolute top-4 left-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs px-3 py-1 rounded-full font-semibold">FEATURED</div>
+                                    </div>
+                                </a>
+                                <div class="p-6">
+                                    <h4 class="font-bold text-lg text-gray-900 dark:text-white mb-3 line-clamp-2">{{ product.name }}</h4>
+                                    <p class="text-2xl font-bold text-primary-600 dark:text-primary-400 mb-4">Rs.{{ product.price }}</p>
+                                    <form method="POST" action="{% url 'cart' %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="product_id" value="{{ product.id }}">
+                                        <button type="submit" 
+                                                class="w-full bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white py-3 px-6 rounded-2xl font-semibold transition-all duration-300 transform hover:scale-[1.02] shadow-lg hover:shadow-primary-500/50 flex items-center justify-center space-x-2">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"></path>
+                                            </svg>
+                                            <span>Add to Cart</span>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </section>
+            {% endif %}
+        </main>
+    </div>
+</div>
+
+<!-- Swiper CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("searchInput");
+    const suggestionsBox = document.getElementById("suggestionsBox");
+    const searchForm = document.getElementById("searchForm");
+
+    // Add missing overlay dynamically
+    let searchOverlay = document.getElementById("searchOverlay");
+    if (!searchOverlay) {
+        searchOverlay = document.createElement("div");
+        searchOverlay.id = "searchOverlay";
+        searchOverlay.className = "fixed inset-0 bg-black/20 backdrop-blur-sm z-40 transition-opacity duration-200 opacity-0 pointer-events-none";
+        document.body.appendChild(searchOverlay);
+    }
+
+    let searchTimeout;
+
+    if (searchInput && suggestionsBox && searchForm) {
+        searchInput.addEventListener("input", function () {
+            clearTimeout(searchTimeout);
+            const query = this.value.trim();
+            if (query.length < 2) {
+                hideSuggestions();
+                return;
+            }
+            searchTimeout = setTimeout(() => {
+                fetch(`/api/suggestions/?q=${encodeURIComponent(query)}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.length > 0) {
+                            suggestionsBox.innerHTML = data.map((item, index) => `
+                                <div class="px-6 py-4 hover:bg-primary-50 dark:hover:bg-primary-900/20 cursor-pointer border-b border-gray-100/50 dark:border-gray-600/30 last:border-b-0"
+                                     data-name="${item.name}" 
+                                     style="animation: slideInDown 0.3s ease-out ${index * 0.05}s both">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="p-2 bg-gradient-to-r from-primary-100 to-primary-200 rounded-lg">
+                                            <svg class="w-4 h-4 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                            </svg>
+                                        </div>
+                                        <span class="text-gray-700 font-medium">${item.name}</span>
+                                    </div>
+                                </div>
+                            `).join("");
+                            showSuggestions();
+                        } else {
+                            suggestionsBox.innerHTML = `
+                                <div class="px-6 py-8 text-gray-500 text-center">
+                                    <p class="font-medium">No results found</p>
+                                    <p class="text-sm">Try different keywords</p>
+                                </div>`;
+                            showSuggestions();
+                        }
+                    })
+                    .catch(() => {
+                        suggestionsBox.innerHTML = `
+                            <div class="px-6 py-8 text-gray-500 text-center">
+                                <p class="font-medium">Connection error</p>
+                                <p class="text-sm">Please try again</p>
+                            </div>`;
+                        showSuggestions();
+                    });
+            }, 300);
+        });
+
+        searchInput.addEventListener("focus", function () {
+            if (suggestionsBox.innerHTML.trim() !== "") {
+                showSuggestions();
+            }
+        });
+
+        function showSuggestions() {
+            searchOverlay.style.pointerEvents = "auto";
+            searchOverlay.classList.add("opacity-100");
+            suggestionsBox.classList.remove("hidden");
+        }
+
+        function hideSuggestions() {
+            suggestionsBox.classList.add("hidden");
+            searchOverlay.classList.remove("opacity-100");
+            searchOverlay.style.pointerEvents = "none";
+        }
+
+        suggestionsBox.addEventListener("click", function (e) {
+            const target = e.target.closest("[data-name]");
+            if (target) {
+                searchInput.value = target.dataset.name;
+                hideSuggestions();
+                searchForm.submit();
+            }
+        });
+                    
+        searchOverlay.addEventListener("click", hideSuggestions);
+        
+        // Close suggestions on Escape key
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape") {
+                hideSuggestions();
+            }
+        });
+
+        // Close suggestions when clicking outside
+        document.addEventListener("click", function(e) {
+            if (!e.target.closest(".search-container")) {
+                hideSuggestions();
+            }
+        });
+    }
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+    new Swiper(".mySwiper", {
+        slidesPerView: 1,
+        spaceBetween: 20,
+        loop: true,
+        pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+        },
+        autoplay: {
+            delay: 3500,
+            disableOnInteraction: false,
+        },
+        breakpoints: {
+            640: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 },
+        },
+    });
+});
+</script>
+
+<style>
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Fixed Search Container Positioning */
+.search-container {
+    position: relative;
+    z-index: 50;
+}
+
+/* Suggestions Dropdown with Proper Z-index */
+.suggestions-dropdown {
+    z-index: 9999;
+    min-width: 100%;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Enhanced Swiper Pagination */
+.swiper-pagination-bullet {
+    background: linear-gradient(135deg, #0ea5e9, #3b82f6) !important;
+    opacity: 0.3;
+    transform: scale(0.8);
+    transition: all 0.3s ease;
+}
+
+.swiper-pagination-bullet-active {
+    background: linear-gradient(135deg, #0ea5e9, #3b82f6) !important;
+    opacity: 1;
+    transform: scale(1.2);
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
+}
+
+/* Enhanced Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-slide-in-left {
+    animation: slideInLeft 0.6s ease-out;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.5s ease-out;
+}
+
+.animate-fade-in {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* Glassmorphism effect enhancements */
+.backdrop-blur-xl {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Hover effects for cards */
+.group:hover .group-hover\:scale-110 {
+    transform: scale(1.1);
+}
+
+.group:hover .group-hover\:translate-x-1 {
+    transform: translateX(0.25rem);
+}
+
+/* Custom scrollbar for suggestions */
+#suggestionsBox::-webkit-scrollbar {
+    width: 6px;
+}
+
+#suggestionsBox::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+}
+
+#suggestionsBox::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+    border-radius: 3px;
+}
+
+#suggestionsBox::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+}
+
+/* Prevent layout shift when suggestions appear */
+.search-container::before {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    pointer-events: none;
+}
+
+/* Smooth transitions for overlay */
+#searchOverlay {
+    transition: opacity 200ms ease-in-out;
+}
+
+/* Focus states for accessibility */
+.search-container input:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+/* Mobile responsiveness for search */
+@media (max-width: 640px) {
+    .suggestions-dropdown {
+        left: -16px;
+        right: -16px;
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+}
+
+/* Ensure proper stacking context */
+.relative.z-50 {
+    isolation: isolate;
+}
+</style>
+{% endblock %}

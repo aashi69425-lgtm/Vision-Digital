@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Out - DigitalVision{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-red-50 via-white to-orange-50 dark:from-gray-900 dark:via-gray-800 dark:to-red-900/20 relative overflow-hidden">
+    <!-- Background Elements -->
+    <div class="absolute inset-0 opacity-5">
+        <div class="absolute inset-0" style="background-image: radial-gradient(circle at 30% 70%, #ef4444 1px, transparent 1px); background-size: 60px 60px;"></div>
+    </div>
+    
+    <!-- Floating Elements -->
+    <div class="absolute top-32 right-20 w-24 h-24 bg-gradient-to-r from-red-300 to-orange-300 rounded-full opacity-10 animate-pulse delay-300"></div>
+    <div class="absolute bottom-32 left-16 w-20 h-20 bg-gradient-to-r from-orange-300 to-red-300 rounded-full opacity-10 animate-pulse delay-700"></div>
+    
+    <div class="relative flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full space-y-8 animate-fade-in">
+            <!-- Enhanced Header -->
+            <div class="text-center">
+                <!-- Warning Icon with Animation -->
+                <div class="mx-auto mb-6 relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-red-400 to-orange-400 rounded-full blur-xl opacity-20 animate-pulse"></div>
+                    <div class="relative h-20 w-20 bg-gradient-to-br from-red-500 to-orange-500 rounded-full flex items-center justify-center shadow-2xl transform hover:scale-105 transition-transform duration-300 mx-auto">
+                        <svg class="h-10 w-10 text-white animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <h1 class="text-4xl font-bold bg-gradient-to-r from-gray-900 via-red-700 to-orange-700 dark:from-white dark:via-red-300 dark:to-orange-300 bg-clip-text text-transparent mb-3">
+                    Ready to Sign Out?
+                </h1>
+                <p class="text-lg text-gray-600 dark:text-gray-300 font-medium max-w-sm mx-auto leading-relaxed">
+                    We'll miss you! Are you sure you want to end your session?
+                </p>
+            </div>
+
+            <!-- Enhanced Logout Card -->
+            <div class="relative group">
+                <!-- Glow Effect -->
+                <div class="absolute -inset-1 bg-gradient-to-r from-red-500 to-orange-500 rounded-2xl opacity-0 group-hover:opacity-15 blur transition-opacity duration-500"></div>
+                
+                <div class="relative bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl rounded-2xl shadow-2xl border border-gray-200/50 dark:border-gray-700/50 p-8 space-y-8">
+                    
+                    <!-- User Info Section (if available) -->
+                    {% if user.is_authenticated %}
+                        <div class="text-center pb-6 border-b border-gray-200 dark:border-gray-700">
+                            <div class="w-16 h-16 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <p class="text-gray-700 dark:text-gray-200 font-medium">
+                                Signing out: <span class="font-semibold text-primary-600 dark:text-primary-400">{{ user.email|default:"your account" }}</span>
+                            </p>
+                        </div>
+                    {% endif %}
+                    
+                    <!-- Logout Form -->
+                    <form method="post" action="{% url 'account_logout' %}" x-data="{ loading: false }" @submit="loading = true">
+                        {% csrf_token %}
+                        
+                        {% if redirect_field_value %}
+                            <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">
+                        {% endif %}
+                        
+                        <!-- Action Buttons -->
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <!-- Logout Button -->
+                            <button type="submit" 
+                                    x-bind:disabled="loading"
+                                    class="group flex-1 relative bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 text-white py-4 px-6 rounded-xl font-semibold text-lg transition-all duration-300 transform hover:scale-[1.02] hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed overflow-hidden">
+                                
+                                <!-- Button Background Animation -->
+                                <div class="absolute inset-0 bg-gradient-to-r from-red-400 to-orange-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                
+                                <!-- Button Content -->
+                                <div class="relative flex items-center justify-center space-x-3">
+                                    <!-- Logout Icon -->
+                                    <svg x-show="!loading" class="w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                                    </svg>
+                                    
+                                    <!-- Loading Spinner -->
+                                    <svg x-show="loading" class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                    
+                                    <span x-text="loading ? 'Signing out...' : 'Yes, sign me out'"></span>
+                                </div>
+                            </button>
+                            
+                            <!-- Cancel Button -->
+                            <a href="{% url 'home' %}" 
+                               class="group flex-1 relative bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 py-4 px-6 rounded-xl font-semibold text-lg transition-all duration-300 transform hover:scale-[1.02] hover:shadow-lg text-center overflow-hidden">
+                                
+                                <!-- Hover Effect -->
+                                <div class="absolute inset-0 bg-gradient-to-r from-gray-200 to-gray-300 dark:from-gray-600 dark:to-gray-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                
+                                <div class="relative flex items-center justify-center space-x-3">
+                                    <svg class="w-5 h-5 transform group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                                    </svg>
+                                    <span>Keep me signed in</span>
+                                </div>
+                            </a>
+                        </div>
+                    </form>
+                    
+                    <!-- Additional Info -->
+                    <div class="pt-6 border-t border-gray-200 dark:border-gray-700">
+                        <div class="flex items-center justify-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>Your session data will be cleared</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="text-center space-y-4">
+                <div class="text-sm text-gray-600 dark:text-gray-400">
+                    <span>Need to switch accounts? </span>
+                    <a href="{% url 'account_login' %}" 
+                       class="font-medium text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors">
+                        Sign in with different account
+                    </a>
+                </div>
+                
+                <div class="pt-4">
+                    <a href="{% url 'home' %}" 
+                       class="inline-flex items-center space-x-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors group font-medium">
+                        <svg class="w-5 h-5 transform group-hover:-translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                        <span>Back to home</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Enhanced animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Pulse animation for warning icon */
+@keyframes warningPulse {
+    0%, 100% { 
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% { 
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+}
+
+.animate-warning-pulse {
+    animation: warningPulse 2s ease-in-out infinite;
+}
+
+/* Custom focus styles */
+button:focus, a:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #ef4444, 0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+/* Smooth transitions for all elements */
+* {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
+}
+</style>
+{% endblock %}

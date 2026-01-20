@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}Manage Social Accounts{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Manage social accounts</h2>
+
+        {% if form.accounts %}
+            <ul class="mb-6 divide-y divide-gray-200 dark:divide-gray-700">
+                {% for account in form.accounts %}
+                    <li class="py-3 flex items-center justify-between">
+                        <span class="text-gray-700 dark:text-gray-300">{{ account.get_provider.name }} — {{ account }}</span>
+                        <form method="post" action="{% url 'socialaccount_connections' %}" class="ml-4">
+                            {% csrf_token %}
+                            <input type="hidden" name="account" value="{{ account.id }}">
+                            <button type="submit" class="text-red-600 hover:text-red-700 dark:hover:text-red-400 font-medium">Remove</button>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-gray-600 dark:text-gray-400 mb-6">You have no social accounts connected.</p>
+        {% endif %}
+
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">Connect a new account</h3>
+        {% include "socialaccount/snippets/provider_list.html" with process="connect" %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% load socialaccount widget_tweaks %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0a0a0a; color: #e0f7ff; }
+        .neon-input { border: 2px solid #00ffff; background: transparent; color: white; outline: none; transition: 0.3s; }
+        .neon-input:focus { box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff; }
+        .neon-btn { background-color: #001f3f; border: 2px solid #00ffff; color: #00ffff; transition: 0.3s; }
+        .neon-btn:hover { background-color: #00ffff; color: black; box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 40px #00ffff; }
+    </style>
+</head>
+<body class="flex justify-center items-center h-screen">
+    <div class="bg-black/70 p-8 rounded-xl shadow-lg w-full max-w-md">
+        <h2 class="text-3xl font-bold text-center mb-6">Login</h2>
+        {% if form.errors %}
+            <div class="bg-red-500/20 border border-red-500 text-red-300 p-3 rounded mb-4">Invalid credentials.</div>
+        {% endif %}
+        <form method="POST" action="{% url 'account_login' %}" class="space-y-4">
+            {% csrf_token %}
+            {{ form.login|add_class:"neon-input w-full p-2 rounded" }}
+            {{ form.password|add_class:"neon-input w-full p-2 rounded" }}
+            <button type="submit" class="neon-btn w-full py-2 rounded-lg">Login</button>
+        </form>
+        <div class="my-4 text-center text-gray-400">OR</div>
+        <a href="{% provider_login_url 'google' %}" class="neon-btn w-full inline-block text-center py-2 rounded-lg">Login with Google</a>
+        <p class="mt-6 text-center text-sm text-gray-500">
+            No account? <a href="{% url 'account_signup' %}" class="text-cyan-400 hover:underline">Sign up</a>
+        </p>
+    </div>
+</body>
+</html>

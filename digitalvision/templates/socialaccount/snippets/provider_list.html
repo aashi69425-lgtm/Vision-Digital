@@ -1,0 +1,22 @@
+{% load socialaccount %}
+
+<ul class="space-y-3">
+{% for provider in socialaccount_providers %}
+    <li>
+        <a href="{% provider_login_url provider.id process=process %}"
+           class="w-full inline-flex items-center justify-center bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded">
+            {% if provider.name == "Google" %}
+                <svg class="w-5 h-5 mr-2" viewBox="0 0 533.5 544.3">
+                    <path fill="#4285f4" d="M533.5 278.4c0-17.4-1.5-34.1-4.3-50.3H272v95.1h146.9c-6.3 34-25.3 62.8-54 82v67h87.1c51.2-47.2 81.5-116.9 81.5-193.8z"/>
+                    <path fill="#34a853" d="M272 544.3c73.2 0 134.6-24.1 179.5-65.3l-87.1-67c-24.2 16.3-55.1 26-92.4 26-70.9 0-130.9-47.8-152.4-112.1h-90.3v70.4c44.6 88 136.3 148 242.7 148z"/>
+                    <path fill="#fbbc04" d="M119.6 325.9c-10.4-30.6-10.4-63.8 0-94.4V161.1h-90.3c-38.9 76.7-38.9 166.1 0 242.8l90.3-70.4z"/>
+                    <path fill="#ea4335" d="M272 107.7c38.3 0 72.6 13.2 99.7 39.2l74.8-74.8C406.6 24.1 345.2 0 272 0 165.7 0 74 60 29.4 148.1l90.3 70.4C141.1 155.5 201.1 107.7 272 107.7z"/>
+                </svg>
+                Continue with Google
+            {% else %}
+                Continue with {{ provider.name }}
+            {% endif %}
+        </a>
+    </li>
+{% endfor %}
+</ul>

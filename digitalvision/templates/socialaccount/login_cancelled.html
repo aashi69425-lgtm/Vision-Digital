@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}Login Cancelled{% endblock %}
+
+{% block content %}
+<div class="min-h-[60vh] flex items-center justify-center px-4">
+    <div class="w-full max-w-md bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-8 text-center">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Login cancelled</h2>
+        <p class="text-gray-600 dark:text-gray-400 mb-6">You cancelled the login process.</p>
+        <a href="{% url 'account_login' %}" class="inline-flex items-center justify-center px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-lg font-medium transition-colors">Try again</a>
+    </div>
+</div>
+{% endblock %}

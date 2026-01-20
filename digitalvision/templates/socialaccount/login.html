@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}Connect Google{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="w-full max-w-md bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-8">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Connect your Google account</h2>
+
+        <p class="mb-6 text-gray-600 dark:text-gray-400">You are about to connect your account with Google.</p>
+
+        <form method="post" class="space-y-3">
+            {% csrf_token %}
+            <button type="submit" class="w-full bg-primary-500 hover:bg-primary-600 text-white py-3 rounded-lg font-medium transition-colors">
+                Confirm
+            </button>
+        </form>
+
+        <div class="mt-6 text-center">
+            <a href="{% url 'account_login' %}" class="text-primary-600 dark:text-primary-400 hover:underline">Cancel</a>
+        </div>
+    </div>
+    </div>
+{% endblock %}

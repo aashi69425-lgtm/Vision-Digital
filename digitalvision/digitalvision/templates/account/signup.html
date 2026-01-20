@@ -1,0 +1,31 @@
+{% load widget_tweaks %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0a0a0a; color: #e0f7ff; }
+        .neon-input { border: 2px solid #00ffff; background: transparent; color: white; outline: none; transition: 0.3s; }
+        .neon-input:focus { box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff; }
+        .neon-btn { background-color: #001f3f; border: 2px solid #00ffff; color: #00ffff; transition: 0.3s; }
+        .neon-btn:hover { background-color: #00ffff; color: black; box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 40px #00ffff; }
+    </style>
+</head>
+<body class="flex justify-center items-center h-screen">
+    <div class="bg-black/70 p-8 rounded-xl shadow-lg w-full max-w-md">
+        <h2 class="text-3xl font-bold text-center mb-6">Sign Up</h2>
+        <form method="POST" action="{% url 'account_signup' %}" class="space-y-4">
+            {% csrf_token %}
+            {% for field in form %}
+                {{ field|add_class:"neon-input w-full p-2 rounded" }}
+            {% endfor %}
+            <button type="submit" class="neon-btn w-full py-2 rounded-lg">Create Account</button>
+        </form>
+        <p class="mt-6 text-center text-sm text-gray-500">
+            Already have an account? <a href="{% url 'account_login' %}" class="text-cyan-400 hover:underline">Login</a>
+        </p>
+    </div>
+</body>
+</html>

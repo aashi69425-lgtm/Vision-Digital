@@ -1,0 +1,165 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}DigitalVision{% endblock %}</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              900: '#0c4a6e'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Theme script -->
+  <script>
+    (function() {
+      try {
+        var storedTheme = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if ((storedTheme === 'dark') || (!storedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    .theme-transition { transition: all 0.3s ease-in-out; }
+    .active-link { 
+      background-color: rgba(14, 165, 233, 0.1);
+      color: #0ea5e9;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 theme-transition min-h-screen">
+<div class="flex min-h-screen">
+
+  <!-- Sidebar -->
+  <aside class="hidden md:flex md:w-64 flex-col bg-gray-50 dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700">
+    <div class="h-16 flex items-center px-6 border-b border-gray-200 dark:border-gray-700">
+      <a href="{% url 'admin_dashboard' %}" class="flex items-center space-x-2">
+        <div class="w-8 h-8 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center">
+          <span class="text-white font-bold text-sm">DV</span>
+        </div>
+        <span class="text-lg font-semibold">Admin</span>
+      </a>
+    </div>
+
+    <nav class="flex-1 p-4 space-y-1">
+      <a href="{% url 'admin_dashboard' %}" class="nav-item flex items-center px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7m-9 2v8m-4 4h8"/></svg>
+        Dashboard
+      </a>
+      <a href="{% url 'admin_products' %}" class="nav-item flex items-center px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 13V7a2 2 0 00-2-2h-3V3H9v2H6a2 2 0 00-2 2v6"/></svg>
+        Products
+      </a>
+      <a href="{% url 'view_orders' %}" class="nav-item flex items-center px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 17v2h6v-2M12 12a5 5 0 100-10 5 5 0 000 10z"/></svg>
+        Orders
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-gray-200 dark:border-gray-700">
+      <button id="theme-toggle" class="w-full flex items-center justify-center px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600">
+        <svg id="sun-icon" class="w-5 h-5 text-gray-700 dark:text-gray-300 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1..."/></svg>
+        <svg id="moon-icon" class="w-5 h-5 text-gray-700 dark:text-gray-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8..."/></svg>
+        <span class="ml-2">Toggle Theme</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main area -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="h-16 bg-white/80 dark:bg-gray-900/80 backdrop-blur border-b border-gray-200 dark:border-gray-700 flex items-center justify-between px-4 md:px-6">
+      <div class="flex items-center space-x-2 md:hidden">
+        <button id="mobile-menu-button" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <span class="font-semibold">Admin</span>
+      </div>
+      <div class="flex items-center space-x-3">
+        <a href="{% url 'home' %}" class="text-sm text-gray-600 dark:text-gray-300 hover:underline">View Site</a>
+      </div>
+    </header>
+
+    <!-- Mobile drawer -->
+    <div id="mobile-drawer" class="md:hidden fixed inset-0 z-40 transform -translate-x-full transition-transform duration-300 ease-in-out">
+      <div class="absolute inset-0 bg-black/40" data-close></div>
+      <div class="relative w-64 h-full bg-white dark:bg-gray-800 p-4">
+        <nav class="space-y-1">
+          <a href="{% url 'admin_dashboard' %}" class="block px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">Dashboard</a>
+          <a href="{% url 'admin_products' %}" class="block px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">Products</a>
+          <a href="{% url 'view_orders' %}" class="block px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">Orders</a>
+        </nav>
+      </div>
+    </div>
+
+    <main class="p-4 md:p-6 flex-1 min-w-0">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+
+<script>
+  // Theme toggle
+  const themeToggle = document.getElementById('theme-toggle');
+  const sunIcon = document.getElementById('sun-icon');
+  const moonIcon = document.getElementById('moon-icon');
+
+  function applyThemeIcons() {
+    const isDark = document.documentElement.classList.contains('dark');
+    sunIcon.classList.toggle('hidden', !isDark);
+    moonIcon.classList.toggle('hidden', isDark);
+  }
+  applyThemeIcons();
+
+  themeToggle?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    applyThemeIcons();
+  });
+
+  // Drawer toggle
+  const mobileMenuButton = document.getElementById('mobile-menu-button');
+  const drawer = document.getElementById('mobile-drawer');
+  mobileMenuButton?.addEventListener('click', () => {
+    drawer.classList.toggle('-translate-x-full');
+  });
+  drawer?.addEventListener('click', (e) => {
+    if (e.target.hasAttribute('data-close')) {
+      drawer.classList.add('-translate-x-full');
+    }
+  });
+
+  // Active link highlighting
+  const currentPath = window.location.pathname;
+  document.querySelectorAll('.nav-item').forEach(link => {
+    if (link.getAttribute('href') === currentPath) {
+      link.classList.add('active-link');
+    }
+  });
+</script>
+</body>
+</html>
